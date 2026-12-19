@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spindle: HubSpot data cleanup you run yourself</title>
+  <meta name="description" content="Tidy names, phone numbers and emails, link contacts to companies, mark customers from won deals and find duplicates in HubSpot. Preview every change, keep a log, undo a run. Free and open source.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Spindle" class="logo" width="140" height="36">
+    <nav><a href="#jobs">Jobs</a><a href="#start">Get started</a><a href="https://github.com/amancollective/spindle">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>A clean HubSpot without the Friday spreadsheet.</h1>
+      <p>Spindle fixes the data jobs HubSpot leaves to you: names and numbers in one style, contacts linked to their companies, customers marked from won deals, and duplicates found. You see every change before it happens, and you can undo a run.</p>
+      <p class="cta"><a class="btn primary" href="https://github.com/amancollective/spindle#get-started">Get started</a><a class="btn" href="https://github.com/amancollective/spindle">See the code</a></p>
+    </section>
+
+    <section class="example" aria-label="Example changes">
+      <table>
+        <thead><tr><th>Field</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Name</td><td class="old">JANE o'CONNOR</td><td class="new">Jane O'Connor</td></tr>
+          <tr><td>Phone</td><td class="old">(415)555 0134</td><td class="new">+1 415 555 0134</td></tr>
+          <tr><td>Email</td><td class="old">&nbsp;Maria.Ruiz@Brightside.IO</td><td class="new">maria.ruiz@brightside.io</td></tr>
+          <tr><td>Company</td><td class="old">(none)</td><td class="new">Brightside</td></tr>
+          <tr><td>Lifecycle</td><td class="old">Lead, with a won deal</td><td class="new">Customer</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Made-up example records.</p>
+    </section>
+
+    <section id="jobs">
+      <h2>Four jobs</h2>
+      <ul class="jobs">
+        <li><b>Tidy contact details.</b> Names in all capitals or all lower case get proper casing (names typed with care, like DeShawn or da Silva, are left alone). Emails are trimmed and lower case. Phone numbers go into one international format. Street, city, state and postcode casing.</li>
+        <li><b>Link contacts to companies.</b> A contact with no company is linked to the company whose domain matches their work email. Personal addresses like Gmail are ignored, and contacts are skipped when two companies share a domain.</li>
+        <li><b>Mark customers from won deals.</b> Contacts on a won deal, in any pipeline, become customers. Stages only move forward.</li>
+        <li><b>Find duplicates.</b> Contacts with the same email, the same name and phone number, or the same name at the same work domain. You pick which to keep and merge each group yourself.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Careful by design</h2>
+      <ul class="jobs">
+        <li><b>Preview first.</b> Every job shows each change, old and new, before anything is written. Untick anything you want to leave.</li>
+        <li><b>Never over someone's edit.</b> If a value changed in HubSpot after the preview, Spindle leaves it.</li>
+        <li><b>A log with undo.</b> Every run is logged with old values. Undo puts them back, except where someone has changed them again since. Merges can't be undone in HubSpot, so Spindle asks before each one.</li>
+        <li><b>Automatic, if you want.</b> Tidying and linking can run on their own for new and changed contacts, every 15 minutes. They're off until you turn them on.</li>
+      </ul>
+    </section>
+
+    <section id="start">
+      <h2>Get started</h2>
+      <p>Spindle runs on your computer or your own server, with a HubSpot private app token, so your CRM data goes nowhere else. Without a token it opens a pretend portal with made-up contacts, so you can try every job first. The <a href="https://github.com/amancollective/spindle#get-started">README</a> has the steps.</p>
+    </section>
+
+    <section>
+      <h2>Want help?</h2>
+      <p>Spindle is made by Aman Dudeja. To get it set up on your HubSpot portal, or CRM cleanup built for your team, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Spindle is open source under the MIT licence. HubSpot is a trademark of HubSpot, Inc.; Spindle isn't made or endorsed by HubSpot.</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: Something's broken
+description: Spindle isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Name, phone, email or address formatting
+        - Linking contacts to companies
+        - Lifecycle stages from won deals
+        - Finding and merging duplicates
+        - The log and undo
+        - Setting up the HubSpot private app
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which job you ran and paste an example value before and after, with personal details changed. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Node 22 on macOS, Docker on a VPS, Render

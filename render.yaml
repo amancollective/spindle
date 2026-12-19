@@ -1,0 +1,23 @@
+# Lets "Deploy to Render" set up Spindle in a few clicks.
+# The log (which undo needs) lives on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: spindle
+    runtime: node
+    plan: starter
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: spindle-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SPINDLE_PASSWORD
+        generateValue: true
+      - key: SPINDLE_DATA_DIR
+        value: /var/data
+      - key: SPINDLE_TRUST_PROXY
+        value: "1"

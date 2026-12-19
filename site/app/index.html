@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spindle</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="/logo.svg" alt="Spindle" class="logo" width="140" height="36">
+    <span class="pill" id="portal">Connecting…</span>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-tab="jobs" aria-current="page">Jobs</button>
+      <button type="button" data-tab="log">Log</button>
+    </nav>
+  </header>
+  <p class="banner" id="demo" hidden>You're using a <b>pretend portal</b> with ten made-up contacts, so you can try every job safely. Set <code>HUBSPOT_TOKEN</code> to work on your real portal.</p>
+  <p class="banner bad" id="problem" hidden></p>
+
+  <main>
+    <section id="tab-jobs">
+      <div id="jobs" class="jobs"></div>
+      <section id="preview" class="preview" hidden aria-labelledby="preview-title" tabindex="-1">
+        <div class="head-row">
+          <h2 id="preview-title"></h2>
+          <button type="button" class="btn ghost" id="close-preview">Close</button>
+        </div>
+        <p id="preview-summary" class="summary"></p>
+        <div id="preview-body"></div>
+        <div class="row sticky" id="apply-row" hidden>
+          <button type="button" class="btn primary" id="apply"></button>
+          <span class="muted small" id="apply-note"></span>
+        </div>
+      </section>
+    </section>
+
+    <section id="tab-log" hidden>
+      <h2>Log</h2>
+      <p class="muted">Every run, newest first. Undo puts back the old values, except where someone has changed the value again since. Merges can't be undone.</p>
+      <ul id="runs" class="runs"></ul>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+@font-face { font-family: 'Hanken Grotesk'; src: url('fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --cream: #FFF1E6; --paper: #FFFBF7; --line: #F4DDCB; --ink: #2B1A12; --body: #5E4A3F; --mute: #8A7366; --orange: #FF7A3D; --orange-d: #EE6328; --rust: #A8431A; --ok: #2E7D4F; --bad: #C2413A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 'Hanken Grotesk', system-ui, sans-serif; }
+a { color: var(--rust); text-underline-offset: 3px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 24px; max-width: 1000px; margin: 0 auto; }
+.logo { height: 34px; width: auto; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; } .top nav a { color: var(--body); text-decoration: none; }
+main { max-width: 860px; margin: 0 auto; padding: 0 24px 48px; }
+.hero { padding: 32px 0 24px; }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; }
+h2 { font-size: 26px; letter-spacing: -0.015em; margin: 40px 0 10px; }
+p, li { color: var(--body); }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 600; text-decoration: none; }
+.btn.primary { background: var(--orange); border-color: var(--orange); }
+.btn.primary:hover { background: var(--orange-d); }
+.example { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--mute); font-weight: 600; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--line); }
+td.old, td.new { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
+.old { color: var(--bad); } .new { color: var(--ok); }
+.old::before { content: '− '; } .new::before { content: '+ '; }
+.muted { color: var(--mute); } .small { font-size: 13px; }
+.jobs li { margin: 10px 0; } .jobs b { color: var(--ink); }
+.foot { border-top: 1px solid var(--line); text-align: center; color: var(--mute); font-size: 13px; padding: 24px; }
